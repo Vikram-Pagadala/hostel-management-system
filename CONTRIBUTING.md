@@ -1,0 +1,2 @@
+# Contributing
+Please share ideas in GitHub Discussions before substantial changes. Keep changes focused, preserve accessibility and browser-local behavior, and use sample records only. Do not add real names, contact data, credentials, external requests, automatic sharing or production-security claims. Run `npm test` and preview with a local HTTP server. Include screenshots where useful, the test command/output and relevant edge cases. Report security issues privately via GitHub rather than posting sensitive content.

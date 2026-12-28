@@ -1,0 +1,15 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {seed,metrics,save,remove,whatsappDraft,recover,occupied,allocated} from '../model.js';
+const s=seed(),record={name:'Case',room:'r1',status:'Checked in',date:'2026-12-01',due:'2027-01-01'};
+test('metrics are calculated from records',()=>assert.deepEqual(metrics(s),{beds:8,active:4,reserved:1,available:3,percent:50,monthly:28300,received:11300,open:2}));
+test('prevent overbooking',()=>assert.throws(()=>save(s,'residents',record,null,'bad'),/No bed/));
+test('reservation consumes allocation',()=>assert.equal(allocated(s,'r2'),2));
+test('checkout frees capacity',()=>assert.equal(metrics(save(s,'residents',{...s.residents[0],status:'Checked out'},'p1','')).available,4));
+test('linked room deletion',()=>assert.throws(()=>remove(s,'rooms','r1'),/linked/));
+test('linked resident history',()=>assert.throws(()=>remove(s,'residents','p1'),/linked/));
+test('storage round trip',()=>assert.deepEqual(recover(JSON.stringify(s)),s));
+test('corrupt storage',()=>assert.deepEqual(recover('bad'),s));
+test('reject unknown WhatsApp draft',()=>assert.throws(()=>whatsappDraft('injection'),/Unknown/));
+test('generic draft',()=>{let d=whatsappDraft('Rent reminder');assert.equal(d.url,'https://wa.me/?text='+encodeURIComponent(d.text));assert.ok(!d.text.includes('Sample resident'));});
+test('reject invalid date',()=>assert.throws(()=>save(s,'residents',{...record,room:'r4',date:'2026-02-30'},null,'bad'),/valid calendar/));
+test('cannot shrink occupied room',()=>assert.throws(()=>save(s,'rooms',{...s.rooms[0],beds:1},'r1',''),/Capacity/));
+test('reserve then check in',()=>{const r=save(s,'residents',{...record,status:'Reserved',room:'r4'},null,'p6');assert.equal(allocated(r,'r4'),1);assert.equal(occupied(r,'r4'),0);assert.equal(occupied(save(r,'residents',{...r.residents.at(-1),status:'Checked in'},'p6',''),'r4'),1);});
