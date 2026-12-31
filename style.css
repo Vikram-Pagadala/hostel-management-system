@@ -16,7 +16,7 @@ html[data-theme=dark] main :is(.record-actions .danger,.button-row .danger){colo
 .wf-mount{border-color:var(--ux-edge);box-shadow:var(--ux-lift)}
 .wf-dialog .wf-form,.wf-dialog .wf-list li{border-color:color-mix(in srgb,var(--wf-muted) 22%,var(--wf-surface))}
 .wf-dialog :is(.wf-actions,.wf-tabs){min-width:0}
-dialog[open]{max-height:calc(100dvh - 24px);overflow:auto;max-width:calc(100vw - 24px)}
+dialog[open]{max-height:calc(100dvh - 24px);overflow:auto}
 :is(#coach,#guide.guide,#tour):not([hidden]){border-color:var(--ux-edge);max-height:40dvh;overflow:auto;overscroll-behavior:contain}
 @media(max-width:767px){:is(#coach,#guide.guide,#tour):not([hidden]){max-height:35dvh;width:auto;left:12px;right:12px}
 body:has(:is(#coach,#guide.guide,#tour):not([hidden])) main{padding-bottom:calc(35dvh + 100px)}
